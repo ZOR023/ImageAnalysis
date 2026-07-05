@@ -1,0 +1,37 @@
+# server
+REST_SERVICE_IP: '0.0.0.0'
+REST_SERVICE_PORT: 6116
+
+#Upload folder path
+upload_folder : C:\Projects\GenAI\R&D\Image_Chat_API
+
+# Generic Prompts
+genprompt: "Classify the given image into one of the following categories: 'Architectural Diagram', 'Functional Flow Diagram', 'Process Flow Diagram', 'Application Screen'. Otherwise identify category in only two words. Give only the classified category as response. "
+sysprompt : "You are an image processing specialist tasked with analyzing visual data."
+
+# Azure Credentials
+api_key: ""
+api_base: ""
+api_type: ""
+api_version: "" # this may change in the future
+azure_generic_deployment_name: ""
+max_tokens_azure : 1000
+
+# Gemini credentials
+gemini_api_key: ""
+gemini_model: "gemini-2.5-flash"
+gemini_temperature: 0.4
+gemini_max_output_tokens: 2000
+# gemini_system_instruction: "You are an image processing specialist tasked with analyzing visual data."
+
+# AWS Credentials
+aws_access_key_id: ''
+aws_secret_access_key: ''
+region_name: 'us-east-1'
+model_id: 'anthropic.claude-3-5-sonnet-20240620-v1:0'
+#model_id: 'anthropic.claude-3-sonnet-20240229-v1:0'
+anthropic_version: 'bedrock-2023-05-31'
+max_tokens: 1000
+temperature: 0.4
+top_p: 0.99
+top_k: 30

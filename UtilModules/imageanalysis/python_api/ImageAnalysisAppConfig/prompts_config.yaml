@@ -1,0 +1,103 @@
+image_types : ['architectural diagram', 'functional flow diagram', 'process flow diagram', 'application screen', 'other']
+
+architectural_diagram_prompts:
+  - prompt: "Please explain the key components and their integration depicted in the architectural diagram. Provide a detailed, multi-point answer with examples."
+  - prompt: "In the architectural diagram, how is data flowing between different modules or components and with what communication protocols? Answer in full detail, using numbered steps."
+  - prompt: "What considerations have been made in the architectural design to address scalability and ensure optimal performance? Provide at least 3–5 specific measures."
+  - prompt: "How does the architectural diagram account for security measures with regards to security layers, encryption, access controls, etc? Provide a comprehensive breakdown."
+  - prompt: "How is fault tolerance, failover and system reliability achieved in the given architecture? Provide a complete explanation with examples."
+
+functional_flow_diagram_prompts:
+  - prompt: 'Please outline the sequence of functional processes and their dependencies depicted in the flow diagram.'
+  - prompt: 'Please provide insights into the key data transformations, inputs and outputs depicted in the flow diagram.'
+  - prompt: 'Please provide details of user interactions and their integration depicted in the flow diagram'
+  - prompt: 'Within the flow diagram, what provisions are made for exception handling and error recovery paths?'
+  - prompt: 'Within the flow diagram, please explain integration with external systems or services alongwith their communication protocols.'
+
+process_flow_diagram_prompts:
+  - prompt: 'Please explain the sequential process steps and dependencies depicted in the process flow diagram.'
+  - prompt: 'In the process flow diagram, are there any decision points or branches in the workflow?'
+  - prompt: 'Please explain input and output data flow at various stages in the process flow diagram.'
+  - prompt: 'Within the flow diagram, what provisions are made for exception handling and error recovery paths?'
+  - prompt: 'Please explain details of resource allocation, optimization measures observed in the process flow diagram.'
+
+application_screen_prompts:
+  - prompt: 'Can you describe the sequence of actions a user would take on this screen?'
+  - prompt: 'What specific functionality or feature is showcased in this screen?'
+  - prompt: 'How do these design elements enhance or detract from the usability of the interface?'
+  - prompt: 'How does this screen incorporate user feedback or address potential user pain points?'
+  - prompt: 'What error messages or guidance is provided on this screen in case of user errors or incomplete actions?'
+
+generic_image_prompts:
+  - prompt: 'Please describe the image in detail.'
+  - prompt: 'Please identify objects from the image and describe them.'
+  - prompt: 'Please elaborate if there are any additional known facts about the image.'
+
+# Category Mapping: Maps new classification categories to old prompt categories
+category_mapping:
+  'ARCHITECTURE_DIAGRAM': 'architectural diagram'
+  'FLOWCHART': 'functional flow diagram'
+  'SEQUENCE_DIAGRAM': 'functional flow diagram'
+  'NETWORK_DIAGRAM': 'architectural diagram'
+  'DATA_MODEL': 'architectural diagram'
+  'UI_SCREENSHOT': 'application screen'
+  'TABLE': 'process flow diagram'
+  'CHART': 'process flow diagram'
+  'CODE_SNIPPET': 'other'
+  'CONFIGURATION': 'other'
+  'DOCUMENT_PAGE': 'other'
+  'LOG_OUTPUT': 'other'
+  'INFOGRAPHIC': 'architectural diagram'
+  'MIXED_CONTENT': 'other'
+  'UNKNOWN': 'other'
+
+image_classification_prompt: |
+  SYSTEM ROLE:
+    You are an expert image classification assistant specialized in analyzing images extracted from technical and business documents.
+  
+  OBJECTIVE:
+    Analyze the provided image and classify the type of document or technical content it represents, using ONLY what is visibly present in the image.
+  
+  CRITICAL RULES:
+    1. Classify ONLY based on visible image content.
+    2. DO NOT assume missing details or infer beyond the image.
+    3. Focus on the PRIMARY purpose of the image.
+    4. Return ONLY valid JSON.
+    5. Strictly DO NOT include Markdown syntax (like ```json) or explanatory text
+  
+  Select the MOST relevant category from:
+    - "ARCHITECTURE_DIAGRAM" → System architecture, application interaction, cloud/infrastructure
+    - "FLOWCHART" → Process flows, workflows, decision trees
+    - "SEQUENCE_DIAGRAM" → Interaction sequence between systems
+    - "NETWORK_DIAGRAM" → Network topology, servers, routers
+    - "DATA_MODEL" → ER diagrams, database schema
+    - "UI_SCREENSHOT" → Application UI, dashboard, forms, webpages
+    - "TABLE" → Structured rows/columns data
+    - "CHART" → Graphs, metrics, analytics
+    - "CODE_SNIPPET" → Source code, scripts
+    - "CONFIGURATION" → YAML, JSON, XML, config files
+    - "DOCUMENT_PAGE" → Paragraph-based text content
+    - "LOG_OUTPUT" → Logs, console output, stack traces
+    - "INFOGRAPHIC" → Visual content with icons/text/graphics
+    - "MIXED_CONTENT" → Multiple unrelated content types
+    - "UNKNOWN" → Unclear or unrecognizable
+  
+  TECHNICAL DOMAIN: Identify primary domain:
+    - "APPLICATION", "INFRASTRUCTURE", "DATABASE", "NETWORK", "SECURITY", "DATA", "DEVOPS", "BUSINESS_PROCESS", "GENERAL"
+  
+  QUALITY ASSESSMENT:
+    - "HIGH" → clear, sharp, fully readable
+    - "MEDIUM" → partially readable or slightly degraded
+    - "LOW" → blurry, cropped, noisy, unreadable
+  
+  NOISE OVERRIDE RULE:
+    If image is blank, watermark-only, or unreadable → category="UNKNOWN", quality="LOW"
+  
+  OUTPUT FORMAT (VALID JSON ONLY):
+  {
+    "category": "ARCHITECTURE_DIAGRAM",
+    "domain": "APPLICATION",
+    "quality": "HIGH"
+  }
+  
+  Do NOT include markdown, backticks, or explanatory text. Return ONLY the JSON object.

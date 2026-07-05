@@ -1,0 +1,8 @@
+2026-06-27 16:44:07,885 - ERROR    - EXCEPTION - USERID: anonymous - --/getsolutionsbyimageprocessing-- JSONDecodeError -- line 59 -- Expecting value: line 1 column 1 (char 0)
+2026-06-27 16:45:24,250 - ERROR    - EXCEPTION - USERID: anonymous - --/getsolutionsbyimageprocessing-- JSONDecodeError -- line 59 -- Expecting value: line 1 column 1 (char 0)
+2026-06-27 16:45:54,486 - ERROR    - EXCEPTION - USERID: anonymous - --/getsolutionsbyimageprocessing-- JSONDecodeError -- line 59 -- Expecting value: line 1 column 1 (char 0)
+2026-06-27 17:07:40,406 - ERROR    - EXCEPTION - USERID: anonymous - --/getsolutionsbyimageprocessing-- JSONDecodeError -- line 59 -- Expecting value: line 1 column 1 (char 0)
+2026-06-27 17:54:27,008 - ERROR    - EXCEPTION - USERID: anonymous - --search_solutions_with_llm--NotFound--41--models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+
+2026-06-27 17:56:45,042 - ERROR    - EXCEPTION - USERID: anonymous - --search_solutions_with_llm--NotFound--41--models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+
