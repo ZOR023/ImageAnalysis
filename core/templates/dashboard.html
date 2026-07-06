@@ -1,38 +1,61 @@
-<!-- templates/image_analysis_chat.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Image Analysis Chat</title>
   <style>
-    .ia-chatbot-panel {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .ia-chatbot-container {
       width: 100%;
-      height: calc(100vh - 120px);
+      max-width: 850px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: #f9fafb;
-      border-radius: 10px;
-      overflow: hidden;
+      height: calc(100vh - 40px);
     }
 
     .ia-chatbot-header {
       background: #0288d1;
-      color: #fff;
-      padding: 14px;
+      color: #ffffff;
+      padding: 18px 24px;
       font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
     .ia-chatbot-body {
       flex: 1;
       overflow-y: auto;
-      padding: 20px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      background: #f9fafb;
     }
 
     .msg {
       display: flex;
+      width: 100%;
     }
 
     .msg.user {
@@ -40,82 +63,156 @@
     }
 
     .bubble {
-      padding: 12px 14px;
-      border-radius: 14px;
-      max-width: 70%;
+      padding: 12px 16px;
+      max-width: 75%;
       font-size: 14px;
       line-height: 1.5;
       word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
 
     .user .bubble {
       background: #0288d1;
       color: white;
+      border-radius: 16px 16px 2px 16px;
     }
 
     .bot .bubble {
       background: white;
-      border: 1px solid #e2e8f0;
+      color: #1f2937;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px 16px 16px 2px;
     }
 
     .preview-img {
-      max-width: 260px;
-      border-radius: 10px;
-      margin-bottom: 6px;
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      display: block;
+      object-fit: contain;
     }
 
     .prompts {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
     }
 
     .prompt-btn {
-      padding: 12px 14px;
-      border-radius: 4px;
-      font-size: 14px;
-      border: none;
-      background: #1e6f9f;
-      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #1e6f9f;
       cursor: pointer;
       width: 100%;
       text-align: left;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
+      font-weight: 500;
     }
 
     .prompt-btn:hover {
-      background: #155b82;
+      background: #f0f7ff;
+      border-color: #bee3f8;
     }
 
     .ia-chatbot-footer {
       display: flex;
-      gap: 10px;
-      padding: 10px;
-      border-top: 1px solid #ddd;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid #f3f4f6;
       background: white;
+    }
+
+    /* File upload wrapper */
+    .file-upload-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #f3f4f6;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #4b5563;
+    }
+
+    .file-upload-label:hover {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .file-upload-label.has-file {
+      background: #e0f2fe;
+      color: #0288d1;
+    }
+
+    #fileInput {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
     }
 
     .ia-chatbot-input {
       flex: 1;
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
+      padding: 12px 16px;
+      border-radius: 24px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f9fafb;
+    }
+
+    .ia-chatbot-input:focus {
+      border-color: #0288d1;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(2, 136, 209, 0.15);
     }
 
     .send-btn {
       background: #0288d1;
       border: none;
       color: white;
-      padding: 0 14px;
-      border-radius: 6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .send-btn:hover {
+      background: #0277bd;
+    }
+
+    .send-btn:active {
+      transform: scale(0.95);
     }
   </style>
 </head>
 <body>
 
-<div class="ia-chatbot-panel">
+<div class="ia-chatbot-container">
   <div class="ia-chatbot-header">Image Analysis Chat</div>
 
   <div class="ia-chatbot-body" id="chatBody">
@@ -125,9 +222,22 @@
   </div>
 
   <div class="ia-chatbot-footer">
-    <input type="file" id="fileInput">
+    <div class="file-upload-wrapper">
+      <label for="fileInput" class="file-upload-label" id="uploadLabel" title="Upload Image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+        </svg>
+      </label>
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+    
     <input id="queryInput" class="ia-chatbot-input" placeholder="Ask about the image...">
-    <button id="sendBtn" class="send-btn">Send</button>
+    
+    <button id="sendBtn" class="send-btn" title="Send Message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </button>
   </div>
 </div>
 
@@ -136,6 +246,7 @@
 <script>
   const chatBody = document.getElementById("chatBody");
   const fileInput = document.getElementById("fileInput");
+  const uploadLabel = document.getElementById("uploadLabel");
   const queryInput = document.getElementById("queryInput");
   const sendBtn = document.getElementById("sendBtn");
   const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -153,6 +264,12 @@
 
   fileInput.addEventListener("change", function () {
     imageShownInChat = false;
+    // Visual feedback when file is queued
+    if (fileInput.files && fileInput.files[0]) {
+      uploadLabel.classList.add("has-file");
+    } else {
+      uploadLabel.classList.remove("has-file");
+    }
   });
 
   function addMessage(html, type) {
@@ -191,7 +308,7 @@
 
     if (category) {
       html += `
-        <div style="font-size:18px;font-weight:600;margin-bottom:14px;">
+        <div style="font-size:15px;font-weight:600;margin-bottom:10px;color:#374151;">
           ${escapeHtml(category.innerText)}
         </div>
       `;
@@ -276,10 +393,11 @@
     }
 
     queryInput.value = "";
+    uploadLabel.classList.remove("has-file");
 
     const imageToSend = file;
     if (!imageToSend) {
-      addMessage(" Please upload an image for analysis and ask relevant questions.", "bot");
+      addMessage("⚠️ Please upload an image for analysis and ask relevant questions.", "bot");
       return;
     }
 
@@ -299,8 +417,9 @@
 
     const loader = document.createElement("div");
     loader.className = "msg bot";
-    loader.innerHTML = `<div class="bubble">Analyzing...</div>`;
+    loader.innerHTML = `<div class="bubble" style="color: #6b7280; font-style: italic;">Analyzing image...</div>`;
     chatBody.appendChild(loader);
+    chatBody.scrollTop = chatBody.scrollHeight;
 
     fetch("{% url 'get_solution_by_image_processing' %}", {
       method: "POST",
@@ -316,7 +435,7 @@
       try {
         const data = JSON.parse(res);
         if (data.errorMessage) {
-          html = `❌ <strong>Upload failed:</strong><br><br>${escapeHtml(data.errorMessage)}`;
+          html = `❌ <strong>Upload failed:</strong><br><br>${data.errorMessage}`;
           isError = true;
         } else if (data.suggested_prompts) {
           html = renderPrompts(data.suggested_prompts);
